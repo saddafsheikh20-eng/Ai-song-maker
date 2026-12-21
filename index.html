@@ -1,1 +1,288 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131d">
+<title>DHUN AI - Music Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#0d1018;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#171c29;
+border-bottom:1px solid #30364a;
+}
+.logo{
+font-size:25px;
+font-weight:bold;
+color:#a78bfa;
+}
+.container{
+max-width:850px;
+margin:auto;
+padding:18px;
+padding-bottom:90px;
+}
+.hero{
+padding:28px 20px;
+border-radius:20px;
+background:linear-gradient(130deg,#35205c,#142d43);
+margin-bottom:20px;
+}
+.hero h1{font-size:32px}
+.hero p{color:#cbd5e1}
+.card{
+background:#171c29;
+padding:18px;
+border-radius:17px;
+margin-bottom:16px;
+border:1px solid #30364a;
+}
+h2{font-size:20px}
+label{
+display:block;
+margin:14px 0 7px;
+color:#c4b5fd;
+}
+input,textarea,select{
+width:100%;
+padding:13px;
+border-radius:10px;
+border:1px solid #374151;
+background:#0d1320;
+color:white;
+}
+textarea{height:110px}
+button{
+padding:13px 18px;
+border:0;
+border-radius:11px;
+background:linear-gradient(110deg,#8b5cf6,#2563eb);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+.full{width:100%;margin-top:15px}
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-around;
+background:#171c29;
+padding:13px 5px;
+border-top:1px solid #30364a;
+}
+.nav button{
+background:transparent;
+font-size:12px;
+padding:7px;
+}
+.song{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid #30364a;
+}
+.art{
+width:45px;
+height:45px;
+border-radius:12px;
+background:linear-gradient(130deg,#8b5cf6,#22d3ee);
+display:grid;
+place-items:center;
+font-size:23px;
+}
+.muted{color:#9ca3af;font-size:13px}
+.price{font-size:30px;color:#c4b5fd;font-weight:bold}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">♫ DHUN AI</div>
+<button onclick="showPage('account')">Account</button>
+</header>
+
+<div class="container">
+
+<section id="home">
+<div class="hero">
+<h1>Create Music With AI</h1>
+<p>Turn your ideas into amazing music.</p>
+<button onclick="showPage('studio')">Create Music</button>
+</div>
+
+<div class="card">
+<h2>Welcome to DHUN AI</h2>
+<p class="muted">Create your own songs and listen to previews for free.</p>
+</div>
+
+<div class="card">
+<h2>My Creations</h2>
+<div id="songs">No songs created yet.</div>
+</div>
+</section>
+
+<section id="studio" class="hidden">
+<div class="card">
+<h2>AI Music Studio</h2>
+
+<label>Song Name</label>
+<input id="songName" placeholder="Enter song name">
+
+<label>Describe Your Song</label>
+<textarea id="prompt" placeholder="Describe your music idea..."></textarea>
+
+<label>Your Lyrics</label>
+<textarea id="lyrics" placeholder="Write your lyrics..."></textarea>
+
+<label>Music Style</label>
+<select id="style">
+<option>Pop</option>
+<option>Sad</option>
+<option>Romantic</option>
+<option>Hip Hop</option>
+<option>Qawwali Inspired</option>
+<option>Instrumental</option>
+</select>
+
+<label>Language</label>
+<select id="language">
+<option>Urdu</option>
+<option>English</option>
+<option>Punjabi</option>
+<option>Pashto</option>
+</select>
+
+<button class="full" onclick="createSong()">Create Song</button>
+<p class="muted">Live AI music generation API needs to be connected.</p>
+</div>
+</section>
+
+<section id="payment" class="hidden">
+<div class="card">
+<h2>Unlock Your Song</h2>
+<div class="price">Rs. 300</div>
+<p>One payment unlocks download and sharing for one song.</p>
+<hr>
+<h3>EasyPaisa Payment</h3>
+<p>Account Name: Saddaf Hussain</p>
+<p>03435897636</p>
+<button onclick="copyNumber('03435897636')">Copy Number</button>
+<hr>
+<p>Second EasyPaisa Account</p>
+<p>03498025424</p>
+<button onclick="copyNumber('03498025424')">Copy Number</button>
+<hr>
+<p>Send your payment screenshot on WhatsApp.</p>
+<button class="full" onclick="sendWhatsApp()">Send Screenshot on WhatsApp</button>
+</div>
+</section>
+
+<section id="account" class="hidden">
+<div class="card">
+<h2>Contact DHUN AI</h2>
+<p>WhatsApp: 03471182561</p>
+<button onclick="window.open('https://wa.me/923471182561')">Open WhatsApp</button>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="card">
+<h2>Admin Panel</h2>
+<p class="muted">Secure admin login and server-side payment verification need backend setup.</p>
+</div>
+</section>
+
+</div>
+
+<div class="nav">
+<button onclick="showPage('home')">⌂ Home</button>
+<button onclick="showPage('studio')">＋ Create</button>
+<button onclick="showPage('payment')">🔓 Unlock</button>
+<button onclick="showPage('admin')">⚙ Admin</button>
+</div>
+
+<script>
+let songList=[];
+let selectedSong=null;
+
+function showPage(page){
+['home','studio','payment','account','admin'].forEach(id=>{
+document.getElementById(id).classList.toggle('hidden',id!==page);
+});
+}
+
+function createSong(){
+let name=document.getElementById('songName').value.trim();
+let prompt=document.getElementById('prompt').value.trim();
+let lyrics=document.getElementById('lyrics').value.trim();
+
+if(!prompt&&!lyrics){
+alert('Please enter song idea or lyrics');
+return;
+}
+
+let song={
+id:Date.now(),
+name:name||'My New Song',
+unlocked:false
+};
+
+songList.push(song);
+selectedSong=song;
+renderSongs();
+alert('Song request created. Connect a music AI API for actual audio generation.');
+showPage('home');
+}
+
+function renderSongs(){
+let box=document.getElementById('songs');
+box.innerHTML='';
+songList.forEach(song=>{
+let div=document.createElement('div');
+div.className='song';
+div.innerHTML='<div class="art">♫</div><b></b><button>Unlock Rs.300</button>';
+div.querySelector('b').textContent=song.name;
+div.querySelector('button').onclick=()=>{
+selectedSong=song;
+showPage('payment');
+};
+box.appendChild(div);
+});
+}
+
+function copyNumber(number){
+navigator.clipboard.writeText(number)
+.then(()=>alert('Number copied'))
+.catch(()=>alert(number));
+}
+
+function sendWhatsApp(){
+if(!selectedSong){
+alert('Please create or select a song first.');
+return;
+}
+let message='Hello DHUN AI. I have paid Rs.300 for song: '+selectedSong.name+'. I am sending my payment screenshot.';
+window.open('https://wa.me/923471182561?text='+encodeURIComponent(message),'_blank');
+}
+</script>
+
+</body>
+</html>
+
