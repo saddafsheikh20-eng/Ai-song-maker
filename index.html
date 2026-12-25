@@ -1,64 +1,166 @@
-
-<section class="upload-box">
-  <h2>🎵 Upload Your Song</h2>
-  <p>Select your downloaded song from your phone.</p>
-
-  <input
-    type="file"
-    id="songFile"
-    accept="audio/*"
-  >
-
-  <div id="songResult"></div>
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>NS HELLO — NATIONAL SUPER LEAGUE</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#141417;--panel2:#1b1b20;--gold:#d9b65f;--gold2:#f3dc9b;--text:#f8f5ed;--muted:#aaa398;--line:#383126;--green:#8dd7a2;--red:#ff9188;--shadow:0 14px 40px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#49351555,transparent 35%),var(--bg);color:var(--text);font-family:Arial,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{max-width:1160px;margin:auto;padding:0 15px 100px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0deF;backdrop-filter:blur(16px);z-index:4}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}.logo{height:46px;width:46px;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(145deg,#3b2d13,#15120c);display:grid;place-items:center;color:var(--gold2);font-size:20px;font-weight:900;box-shadow:0 0 25px #d9b65f1c}.brand h1{font-size:19px;letter-spacing:1px;margin:0;color:var(--gold2)}.brand small{display:block;font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.head-actions{display:flex;gap:8px}.icon-btn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px}.icon-btn{width:42px;height:42px;padding:0;font-size:17px}.btn.primary{border:0;background:linear-gradient(135deg,#f4df9e,#c49a43);color:#1b160b;font-weight:800}.btn.gold-outline{border-color:#8a6c31;color:var(--gold2);background:transparent}.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+main{padding-top:15px}.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{padding:26px;border:1px solid #6d562d;border-radius:23px;background:linear-gradient(115deg,#342711,#1c1913 58%,#141416);position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"NS";position:absolute;left:15px;top:-18px;font-size:145px;font-weight:900;color:#e8c56a0b;pointer-events:none}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}.hero h2{font-size:clamp(24px,5vw,37px);line-height:1.4;margin:9px 0}.hero p{max-width:690px;color:#c9c0ad;line-height:1.9;margin:0 0 18px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat,.card{background:linear-gradient(155deg,#1c1c20,#121215);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}.stat small,.muted{color:var(--muted)}.stat strong{display:block;color:var(--gold2);font-size:23px;margin-top:7px;overflow-wrap:anywhere}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:24px 2px 12px}.section-head h3{margin:0;font-size:18px}.section-head span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{border:1px solid var(--line);border-radius:17px;padding:16px;text-align:right;color:var(--text);background:linear-gradient(145deg,#1c1c20,#121215);min-height:135px;transition:.15s}.tile:active{transform:scale(.985)}.tile .emoji{font-size:27px}.tile b{display:block;margin:8px 0 5px;font-size:15px}.tile small{display:block;color:var(--muted);line-height:1.7;font-size:11px}
+.page-title{font-size:24px;margin:16px 0 5px}.page-sub{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 16px}
+.row-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:9px 0}.row-item h4{margin:0 0 6px;font-size:14px}.row-item p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}.pill{white-space:nowrap;border-radius:30px;padding:6px 10px;font-size:10px;color:var(--gold2);background:#4b3b1d}
+.notice{border:1px solid #70582c;background:#211b10;color:#e9d69e;border-radius:13px;padding:13px;font-size:12px;line-height:1.85;margin:13px 0}.success{border-color:#315b3c;background:#142219;color:#b9e8c4}.field{width:100%;background:#0e0e11;border:1px solid var(--line);border-radius:12px;color:white;padding:13px;margin:7px 0 13px}.field:focus{border-color:var(--gold)}label{display:block;font-size:12px;color:#d7c89f;margin-top:8px}
+.balance{font-size:34px;color:var(--gold2);font-weight:900;margin:8px 0}.small-btn{border:1px solid #80642d;background:transparent;color:var(--gold2);padding:8px 11px;border-radius:10px;font-size:11px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 10px}.tab{white-space:nowrap;background:#18181c;border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:9px 14px;font-size:12px}.tab.active{color:#1b160b;background:var(--gold2);border-color:var(--gold2);font-weight:800}
+.quiz-option{width:100%;text-align:right;background:#1b1b20;border:1px solid var(--line);color:white;border-radius:12px;padding:13px;margin:6px 0}.quiz-option:hover{border-color:var(--gold)}
+.bottom-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#101013f2;border-top:1px solid var(--line);backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}.nav-inner{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px}.nav-btn{border:0;background:transparent;color:#938c80;padding:5px 2px;display:grid;justify-items:center;gap:4px;font-size:10px}.nav-btn .ico{font-size:20px}.nav-btn.active{color:var(--gold2)}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{width:min(100%,430px);max-height:90vh;overflow:auto;background:#17171b;border:1px solid var(--gold);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.modal-box h3{margin:0 0 8px}.modal-actions{display:flex;gap:8px;margin-top:12px}.modal-actions>*{flex:1}
+footer{text-align:center;color:#746e64;font-size:10px;line-height:1.8;padding:27px 0 10px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:34px}.stats{max-width:690px}.app{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">NS</div><div><h1>NS HELLO</h1><small>NATIONAL SUPER LEAGUE</small></div></div>
+ <div class="head-actions"><button class="icon-btn" aria-label="نوٹس" onclick="notify('نوٹیفکیشن سرور منسلک ہونے کے بعد فعال ہوں گے۔')">♧</button><button class="icon-btn" aria-label="پروفائل" onclick="navigate('profile')">👤</button></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">WELCOME TO NATIONAL SUPER LEAGUE</div><h2>کھیلیں، سرگرم رہیں، انعامی پوائنٹس حاصل کریں</h2><p>دلچسپ دماغی گیمز، معلوماتی سروے اور روزانہ ٹاسکس ایک ہی جگہ۔ اپنی پیش رفت دیکھیں اور دستیاب انعامات کے لیے اہل بنیں۔</p><button class="btn primary" onclick="navigate('games')">ابھی کھیلیں ←</button></div>
+ <div class="stats"><div class="stat"><small>آپ کے پوائنٹس</small><strong id="homePoints">0</strong></div><div class="stat"><small>مکمل سرگرمیاں</small><strong id="homeDone">0</strong></div><div class="stat"><small>موجودہ رینک</small><strong>—</strong></div></div>
+ <div class="section-head"><h3>اپنی سرگرمی منتخب کریں</h3><span>NS HELLO</span></div>
+ <div class="grid">
+  <button class="tile" onclick="navigate('games')"><div class="emoji">🎮</div><b>گیمز زون</b><small>کوئز، یادداشت اور لفظی کھیل</small></button>
+  <button class="tile" onclick="navigate('surveys')"><div class="emoji">📝</div><b>سروے زون</b><small>دستیاب سوالنامے اور معلومات</small></button>
+  <button class="tile" onclick="navigate('tasks')"><div class="emoji">🎯</div><b>روزانہ ٹاسکس</b><small>چھوٹی سرگرمیاں اور چیلنجز</small></button>
+  <button class="tile" onclick="navigate('wallet')"><div class="emoji">🏆</div><b>ریوارڈز والٹ</b><small>پوائنٹس اور انعامی ریکارڈ</small></button>
+  <button class="tile" onclick="navigate('leaderboard')"><div class="emoji">🥇</div><b>لیڈر بورڈ</b><small>نمونہ رینکنگ اور مقابلے</small></button>
+  <button class="tile" onclick="navigate('profile')"><div class="emoji">👤</div><b>میرا اکاؤنٹ</b><small>پروفائل اور سیٹنگز</small></button>
+ </div>
+ <div class="notice">شفافیت: اس ڈیمو کے پوائنٹس صرف ٹیسٹنگ کے لیے ہیں، ان کی نقد قیمت نہیں۔ حقیقی انعامات صرف تصدیق شدہ اسپانسر فنڈز، واضح شرائط، قانونی منظوری اور محفوظ ادائیگی کے بعد شروع ہوں گے۔</div>
 </section>
 
-<style>
-.upload-box {
-  background: #172554;
-  color: white;
-  padding: 20px;
-  margin: 15px;
-  border-radius: 16px;
-  text-align: center;
-}
-.upload-box input {
-  width: 100%;
-  margin: 15px 0;
-}
-.upload-box audio {
-  width: 100%;
-  margin-top: 12px;
-}
-.upload-box a {
-  display: inline-block;
-  background: #16a34a;
-  color: white;
-  padding: 12px 20px;
-  margin-top: 12px;
-  border-radius: 10px;
-  text-decoration: none;
-}
-</style>
+<section id="games" class="page">
+ <h2 class="page-title">🎮 گیمز زون</h2><p class="page-sub">اپنی مہارت آزمائیں۔ ہر گیم کے اصول اور پوائنٹس پہلے سے واضح ہیں۔</p>
+ <div class="tabs"><button class="tab active" onclick="gameTab('all',this)">تمام گیمز</button><button class="tab" onclick="gameTab('quiz',this)">کوئز</button><button class="tab" onclick="gameTab('memory',this)">یادداشت</button></div>
+ <div id="gameList">
+  <div class="row-item" data-kind="quiz"><div><h4>🧠 جنرل نالج کوئز</h4><p>5 سوالات • درست جواب پر ڈیمو پوائنٹس</p></div><button class="small-btn" onclick="launchQuiz()">کھیلیں</button></div>
+  <div class="row-item" data-kind="memory"><div><h4>🧩 نمبر یادداشت</h4><p>نمبر یاد رکھیں اور درست جواب دیں</p></div><button class="small-btn" onclick="launchMemory()">کھیلیں</button></div>
+  <div class="row-item" data-kind="quiz"><div><h4>🌍 دنیا کے بارے میں سوال</h4><p>مختصر معلوماتی چیلنج</p></div><button class="small-btn" onclick="launchWorldQuiz()">کھیلیں</button></div>
+ </div>
+ <div id="gameArea"></div>
+</section>
+
+<section id="surveys" class="page">
+ <h2 class="page-title">📝 سروے زون</h2><p class="page-sub">سروے مکمل کرنے سے پہلے اس کا وقت، اہلیت اور انعام دیکھیں۔</p>
+ <div class="row-item"><div><h4>آپ کو کون سی گیم پسند ہے؟</h4><p>نمونہ سروے • تقریباً 1 منٹ • 5 ڈیمو پوائنٹس</p></div><button class="small-btn" onclick="openSurvey()">شروع کریں</button></div>
+ <div class="row-item"><div><h4>آپ کا پسندیدہ کھیل کون سا ہے؟</h4><p>نمونہ سروے • تقریباً 1 منٹ • 5 ڈیمو پوائنٹس</p></div><button class="small-btn" onclick="openSurvey(true)">شروع کریں</button></div>
+ <div class="notice">یہ نمونہ سروے ہیں، کسی مارکیٹ ریسرچ کمپنی سے منسلک نہیں۔ حقیقی معاوضہ والے سروے کے لیے منظور شدہ سروے فراہم کنندہ، اس کی شرائط، عمر اور ملک کی اہلیت، اور صارف کی واضح رضامندی درکار ہوگی۔</div><div id="surveyArea"></div>
+</section>
+
+<section id="tasks" class="page">
+ <h2 class="page-title">🎯 روزانہ ٹاسکس</h2><p class="page-sub">یہ ڈیمو سرگرمیاں ایک بار مکمل کی جا سکتی ہیں۔</p>
+ <div class="row-item"><div><h4>📖 ایپ کے اصول پڑھیں</h4><p>محفوظ اور منصفانہ کھیل کے اصول • 5 پوائنٹس</p></div><button class="small-btn" onclick="completeTask('rules','ایپ کے اصول',5)">مکمل کریں</button></div>
+ <div class="row-item"><div><h4>🧠 آج کا معلوماتی سوال</h4><p>ایک سوال کا جواب دیں • 10 پوائنٹس</p></div><button class="small-btn" onclick="taskQuestion()">جواب دیں</button></div>
+ <div class="row-item"><div><h4>🔐 اکاؤنٹ سیفٹی گائیڈ</h4><p>اکاؤنٹ محفوظ رکھنے کی ہدایات • 5 پوائنٹس</p></div><button class="small-btn" onclick="completeTask('safety','اکاؤنٹ سیفٹی گائیڈ',5)">مکمل کریں</button></div>
+</section>
+
+<section id="wallet" class="page">
+ <h2 class="page-title">👛 والٹ اور انعامات</h2><p class="page-sub">پوائنٹس، سرگرمی اور انعامی معلومات ایک جگہ۔</p>
+ <div class="card"><small class="muted">موجودہ ڈیمو پوائنٹس</small><div class="balance"><span id="walletPoints">0</span> <small style="font-size:12px">PTS</small></div><small class="muted">یہ پوائنٹس حقیقی رقم یا ادائیگی کا وعدہ نہیں ہیں۔</small></div>
+ <div class="notice">نقد رقم نکلوانے کا فیچر ابھی فعال نہیں۔ مستقبل میں صرف دستیاب اور تصدیق شدہ اسپانسر فنڈز سے، اہلیت اور قانونی جانچ کے بعد ایڈمن منظوری کے ذریعے ادائیگی ممکن ہوگی۔</div>
+ <h3>ادائیگی کی درخواست</h3><button class="btn gold-outline full" onclick="notify('ادائیگی کی درخواستیں بیک اینڈ، قانونی شرائط اور تصدیق شدہ فنڈز کے بعد فعال ہوں گی۔')" disabled>فی الحال دستیاب نہیں</button>
+ <h3 style="margin-top:22px">سرگرمی کی ہسٹری</h3><div id="historyList"><p class="muted">ابھی کوئی سرگرمی نہیں۔</p></div>
+</section>
+
+<section id="leaderboard" class="page">
+ <h2 class="page-title">🥇 لیڈر بورڈ</h2><p class="page-sub">یہ صرف ڈیزائن دکھانے کے لیے فرضی نمونہ رینکنگ ہے۔</p>
+ <div class="row-item"><div><h4>🥇 Player One</h4><p>نمونہ صارف</p></div><span class="pill">1,250 PTS</span></div>
+ <div class="row-item"><div><h4>🥈 Gold Star</h4><p>نمونہ صارف</p></div><span class="pill">980 PTS</span></div>
+ <div class="row-item"><div><h4>🥉 Super Player</h4><p>نمونہ صارف</p></div><span class="pill">760 PTS</span></div>
+ <div class="notice">حقیقی رینکنگ سرور پر محفوظ اسکورز سے بنے گی۔ جعلی اکاؤنٹس، خودکار اسکور اور دھوکہ دہی روکنے کے لیے سرور سائیڈ جانچ ضروری ہے۔</div>
+</section>
+
+<section id="profile" class="page">
+ <h2 class="page-title">👤 میرا پروفائل</h2><p class="page-sub">اس ڈیمو میں پروفائل معلومات صرف اسی براؤزر میں محفوظ ہوتی ہیں۔</p>
+ <div class="card"><div style="font-size:35px">👤</div><h3 id="profileName">مہمان صارف</h3><p class="muted" id="profileContact">ابھی ڈیمو لاگ اِن نہیں</p><button class="btn primary" onclick="openLogin()">پروفائل بنائیں / لاگ اِن</button></div>
+ <div class="row-item"><div><h4>🌐 زبان</h4><p>اردو</p></div><span class="pill">منتخب</span></div>
+ <div class="row-item"><div><h4>🔒 پرائیویسی</h4><p>اپنا پاس ورڈ کسی سے شیئر نہ کریں</p></div><button class="small-btn" onclick="notify('حقیقی پرائیویسی کنٹرولز بیک اینڈ کے ساتھ شامل ہوں گے۔')">تفصیل</button></div>
+ <button class="btn gold-outline full" style="margin-top:10px" onclick="resetDemo()">ڈیمو ڈیٹا ری سیٹ کریں</button>
+</section>
+
+<section id="admin" class="page">
+ <h2 class="page-title">👑 ایڈمن پینل</h2><p class="page-sub">صرف مالک اور مجاز ایڈمن کے لیے — یہ اسکرین ابھی غیر فعال ڈیمو ہے۔</p>
+ <div class="notice">اہم سکیورٹی: حقیقی ایڈمن اختیار کبھی بھی صرف HTML/JavaScript یا چھپے ہوئے بٹن سے محفوظ نہیں ہوتا۔ اصل اجازت سرور پر محفوظ ایڈمن رول اور تصدیق کے ذریعے نافذ ہوگی۔</div>
+ <div class="grid"><div class="stat"><small>کل صارفین</small><strong>—</strong></div><div class="stat"><small>زیرِ التوا ادائیگیاں</small><strong>—</strong></div><div class="stat"><small>اسپانسر فنڈ</small><strong>—</strong></div></div>
+ <div class="row-item"><div><h4>صارفین کا انتظام</h4><p>بیک اینڈ منسلک ہونے کے بعد</p></div><span class="pill">بعد میں</span></div>
+ <div class="row-item"><div><h4>سروے اور ٹاسکس</h4><p>منظور شدہ مواد کا انتظام</p></div><span class="pill">بعد میں</span></div>
+ <div class="row-item"><div><h4>انعامی درخواستیں</h4><p>دستی منظوری اور آڈٹ ریکارڈ</p></div><span class="pill">بعد میں</span></div>
+</section>
+</main>
+<footer>NS HELLO • NATIONAL SUPER LEAGUE<br>ابتدائی فرنٹ اینڈ پروٹوٹائپ — حقیقی مالی انعامات یا ادائیگیاں فعال نہیں</footer>
+</div>
+
+<nav class="bottom-nav"><div class="nav-inner">
+ <button class="nav-btn active" data-page="home" onclick="navigate('home')"><span class="ico">⌂</span>ہوم</button>
+ <button class="nav-btn" data-page="games" onclick="navigate('games')"><span class="ico">🎮</span>گیمز</button>
+ <button class="nav-btn" data-page="surveys" onclick="navigate('surveys')"><span class="ico">📝</span>سروے</button>
+ <button class="nav-btn" data-page="wallet" onclick="navigate('wallet')"><span class="ico">👛</span>والٹ</button>
+ <button class="nav-btn" data-page="profile" onclick="navigate('profile')"><span class="ico">👤</span>پروفائل</button>
+</div></nav>
+
+<div class="modal" id="loginModal"><div class="modal-box"><h3>NS HELLO میں خوش آمدید</h3><p class="muted">یہ صرف مقامی ڈیمو پروفائل ہے؛ فون OTP یا ای میل تصدیق ابھی منسلک نہیں۔</p>
+ <label>آپ کا نام</label><input id="userName" class="field" placeholder="اپنا نام لکھیں">
+ <label>موبائل نمبر یا ای میل</label><input id="userContact" class="field" placeholder="+92... یا name@example.com">
+ <div class="modal-actions"><button class="btn primary" onclick="saveProfile()">محفوظ کریں</button><button class="btn" onclick="closeModal('loginModal')">منسوخ</button></div>
+</div></div>
+<div class="modal" id="messageModal"><div class="modal-box"><h3>NS HELLO</h3><p id="messageText" style="line-height:1.8"></p><button class="btn primary full" onclick="closeModal('messageModal')">ٹھیک ہے</button></div></div>
 
 <script>
-document.getElementById("songFile").addEventListener("change", function(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-
-  if (!file.type.startsWith("audio/")) {
-    alert("Please select an audio file.");
-    return;
-  }
-
-  const url = URL.createObjectURL(file);
-
-  document.getElementById("songResult").innerHTML = `
-    <h3>${file.name}</h3>
-    <audio controls src="${url}"></audio>
-    <br>
-    <a href="${url}" download="${file.name}">
-      Download Song
-    </a>
-  `;
-});
+const KEY='nshello_v2_demo';
+let data={points:0,done:[],history:[],name:'مہمان صارف',contact:''};
+function readData(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')data={...data,...v}}catch(e){}render()}
+function saveData(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}render()}
+function render(){
+ const p=document.getElementById('homePoints'),w=document.getElementById('walletPoints'),d=document.getElementById('homeDone');
+ if(p)p.textContent=data.points;if(w)w.textContent=data.points;if(d)d.textContent=data.done.length;
+ document.getElementById('profileName').textContent=data.name;
+ document.getElementById('profileContact').textContent=data.contact||'ابھی ڈیمو لاگ اِن نہیں';
+ const h=document.getElementById('historyList');
+ h.innerHTML=data.history.length?data.history.slice().reverse().map(x=>`<div class="row-item"><div><h4>${escapeHTML(x.title)}</h4><p>${escapeHTML(x.date)}</p></div><span class="pill">+${x.points} PTS</span></div>`).join(''):'<p class="muted">ابھی کوئی سرگرمی نہیں۔</p>';
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function navigate(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function notify(t){document.getElementById('messageText').textContent=t;document.getElementById('messageModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openLogin(){document.getElementById('loginModal').classList.add('show')}
+function saveProfile(){const n=document.getElementById('userName').value.trim(),c=document.getElementById('userContact').value.trim();if(!n||!c){notify('براہِ کرم نام اور موبائل نمبر یا ای میل درج کریں۔');return}data.name=n;data.contact=c;saveData();closeModal('loginModal');notify('ڈیمو پروفائل اسی براؤزر میں محفوظ ہو گیا۔ حقیقی تصدیق ابھی شامل نہیں۔')}
+function addPoints(key,title,points){if(data.done.includes(key)){notify('یہ سرگرمی پہلے مکمل کی جا چکی ہے۔');return false}data.done.push(key);data.points+=points;data.history.push({title,points,date:new Date().toLocaleDateString('ur-PK')});saveData();notify(`ڈیمو میں ${points} پوائنٹس شامل ہوئے۔ یہ نقد رقم نہیں ہے۔`);return true}
+function completeTask(key,title,points){addPoints('task_'+key,title,points)}
+function taskQuestion(){document.getElementById('messageText').textContent='پاکستان کا قومی پھول کون سا ہے؟ جواب دینے کے لیے: چنبیلی۔';document.getElementById('messageModal').classList.add('show');const b=document.querySelector('#messageModal .btn');b.textContent='چنبیلی — درست جواب';b.onclick=()=>{b.textContent='ٹھیک ہے';b.onclick=()=>closeModal('messageModal');closeModal('messageModal');addPoints('task_question','آج کا معلوماتی سوال',10)}}
+function gameTab(kind,el){document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.querySelectorAll('#gameList [data-kind]').forEach(x=>x.style.display=(kind==='all'||x.dataset.kind===kind)?'flex':'none')}
+const questions=[{q:'پاکستان کا دارالحکومت کون سا ہے؟',a:['کراچی','اسلام آباد','لاہور'],c:1},{q:'ایک ہفتے میں کتنے دن ہوتے ہیں؟',a:['5','6','7'],c:2},{q:'سورج کس سمت سے طلوع ہوتا ہے؟',a:['مشرق','مغرب','شمال'],c:0},{q:'پانی کا کیمیائی فارمولا کیا ہے؟',a:['CO2','H2O','O2'],c:1},{q:'دنیا کا سب سے بڑا سمندر کون سا ہے؟',a:['بحر الکاہل','بحر اوقیانوس','بحر ہند'],c:0}];
+function quizUI(qs,key,title){let i=0,score=0;const area=document.getElementById('gameArea');function show(){if(i>=qs.length){area.innerHTML=`<div class="card"><h3>گیم مکمل!</h3><p>آپ کا اسکور: ${score}/${qs.length}</p><button class="btn primary" onclick="finishQuiz('${key}','${title}',${score})">نتیجہ محفوظ کریں</button></div>`;return}const q=qs[i];area.innerHTML=`<div class="card" style="margin-top:13px"><small class="muted">سوال ${i+1} از ${qs.length}</small><h3>${q.q}</h3>${q.a.map((v,j)=>`<button class="quiz-option" data-answer="${j}">${v}</button>`).join('')}</div>`;area.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{if(Number(b.dataset.answer)===q.c)score++;i++;show()})}show()}
+function launchQuiz(){quizUI(questions,'game_general','جنرل نالج کوئز')}
+function launchWorldQuiz(){quizUI([{q:'جاپان کا دارالحکومت کون سا ہے؟',a:['ٹوکیو','سیول','بیجنگ'],c:0},{q:'اہرامِ مصر کس ملک میں ہیں؟',a:['ترکیہ','مصر','یونان'],c:1},{q:'دنیا کا سب سے بڑا براعظم کون سا ہے؟',a:['یورپ','افریقہ','ایشیا'],c:2}],'game_world','دنیا کا کوئز')}
+function finishQuiz(key,title,score){const points=score*2;if(points>0)addPoints(key,title+' — '+score+' درست',points);else notify('آپ نے کوئی درست جواب نہیں دیا۔ دوبارہ کوشش کریں۔');document.getElementById('gameArea').innerHTML=''}
+function launchMemory(){const n=String(Math.floor(100+Math.random()*900));const area=document.getElementById('gameArea');area.innerHTML=`<div class="card" style="margin-top:13px"><h3>یہ نمبر یاد رکھیں</h3><div class="balance" dir="ltr" style="text-align:center">${n}</div><p class="muted">چند سیکنڈ بعد نمبر چھپ جائے گا۔</p><button class="btn primary full" id="hideNumber">میں نے یاد کر لیا</button><div id="memoryAnswer"></div></div>`;document.getElementById('hideNumber').onclick=()=>{document.querySelector('#gameArea .balance').textContent='؟ ؟ ؟';document.getElementById('memoryAnswer').innerHTML='<label>تین ہندسوں کا نمبر لکھیں</label><input id="memoryInput" class="field" inputmode="numeric" maxlength="3"><button class="btn primary full" onclick="checkMemory(\''+n+'\')">جواب چیک کریں</button>'}}
+function checkMemory(n){const v=document.getElementById('memoryInput').value.trim();document.getElementById('gameArea').innerHTML='';if(v===n)addPoints('game_memory','نمبر یادداشت',8);else notify('جواب درست نہیں تھا۔ دوبارہ کوشش کریں۔')}
+function openSurvey(second=false){const area=document.getElementById('surveyArea');area.innerHTML=`<div class="card"><h3>${second?'آپ کا پسندیدہ کھیل کون سا ہے؟':'آپ کو کون سی گیم پسند ہے؟'}</h3><select class="field" id="surveyAnswer">${(second?['کرکٹ','فٹبال','بیڈمنٹن']:['کوئز','پزل','یادداشت']).map(x=>`<option>${x}</option>`).join('')}</select><button class="btn primary full" onclick="submitSurvey(${second})">نمونہ جواب جمع کریں</button></div>`}
+function submitSurvey(second){const key=second?'survey_sport':'survey_game';const ans=document.getElementById('surveyAnswer').value;addPoints(key,'نمونہ سروے: '+ans,5);document.getElementById('surveyArea').innerHTML=''}
+function resetDemo(){if(confirm('کیا آپ اس براؤزر کا ڈیمو ڈیٹا حذف کرنا چاہتے ہیں؟')){data={points:0,done:[],history:[],name:'مہمان صارف',contact:''};saveData();notify('ڈیمو ڈیٹا ری سیٹ ہو گیا۔')}}
+readData();
 </script>
+</body>
+</html>
