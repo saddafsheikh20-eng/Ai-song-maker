@@ -1,135 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
-<title>DHUN AI — Create Your Music</title>
+
+<section class="upload-box">
+  <h2>🎵 Upload Your Song</h2>
+  <p>Select your downloaded song from your phone.</p>
+
+  <input
+    type="file"
+    id="songFile"
+    accept="audio/*"
+  >
+
+  <div id="songResult"></div>
+</section>
+
 <style>
-:root{--bg:#f4f6fb;--panel:#fff;--panel2:#eef1f8;--text:#182033;--muted:#697386;--line:#dfe4ee;--accent:#7657ff;--accent2:#18b6a4;--danger:#d94b61;--shadow:0 12px 35px #1a245012}
-[data-theme="dark"]{--bg:#0c1020;--panel:#151b2e;--panel2:#1d2540;--text:#f4f6ff;--muted:#a8b0c5;--line:#2b3551;--accent:#9b83ff;--accent2:#43d6c2;--danger:#ff7186;--shadow:0 12px 35px #0005}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;transition:.2s}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100vh;padding:18px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:22px}.top-actions{display:flex;gap:8px}.btn,.iconbtn{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:white;font-weight:700}.iconbtn{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 12px}.page{display:none}.page.active{display:block}.hero{padding:24px;border-radius:22px;background:linear-gradient(130deg,#6e54ed,#17b8a5);color:#fff;margin-bottom:18px;box-shadow:var(--shadow)}.hero h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px)}.hero p{margin:0;opacity:.92;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}.stat strong{font-size:28px;display:block;margin:7px 0}.muted{color:var(--muted)}.section-title{font-size:21px;margin:22px 0 12px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);outline:none}.field textarea{min-height:110px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:var(--panel2);font-size:12px;color:var(--muted)}.song{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}.song:last-child{border:0}.song-actions{display:flex;gap:7px;flex-wrap:wrap}.small{padding:8px 10px;font-size:12px;border-radius:9px}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.locked{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.nav-inner{width:min(700px,100%);display:flex;justify-content:space-around;gap:4px}.nav button{border:0;background:transparent;color:var(--muted);padding:7px 8px;border-radius:12px;min-width:55px;font-size:11px}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{background:var(--panel2);color:var(--accent);font-weight:800}.setting{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}.setting select{max-width:180px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}.switch{width:44px;height:25px;accent-color:var(--accent)}.notice{padding:12px;border-radius:12px;background:var(--panel2);color:var(--muted);font-size:13px;line-height:1.5}.support{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--panel2);margin-top:15px}.support a{color:var(--accent);font-weight:800;text-decoration:none}.empty{text-align:center;padding:25px;color:var(--muted)}.hidden{display:none!important}.toast{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#182033;color:white;padding:11px 16px;border-radius:12px;z-index:10;display:none;max-width:90%;text-align:center}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.brand{font-size:19px}.hero{padding:20px}.app{padding:14px 12px 100px}.song{align-items:flex-start;flex-direction:column}.song-actions{width:100%}.song-actions button{flex:1}}
+.upload-box {
+  background: #172554;
+  color: white;
+  padding: 20px;
+  margin: 15px;
+  border-radius: 16px;
+  text-align: center;
+}
+.upload-box input {
+  width: 100%;
+  margin: 15px 0;
+}
+.upload-box audio {
+  width: 100%;
+  margin-top: 12px;
+}
+.upload-box a {
+  display: inline-block;
+  background: #16a34a;
+  color: white;
+  padding: 12px 20px;
+  margin-top: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+}
 </style>
-</head>
-<body>
-<div class="toast" id="toast"></div>
-<div class="app">
-<header class="top">
-  <div class="brand"><div class="logo">♫</div><div>DHUN <span style="color:var(--accent)">AI</span><div class="muted" style="font-size:10px;font-weight:500">Your music, your creativity</div></div></div>
-  <div class="top-actions"><button class="iconbtn" onclick="showPage('profile')">⚙ Settings</button></div>
-</header>
-
-<main>
-<section class="page active" id="dashboard">
-  <div class="hero"><h1>Make music with DHUN AI</h1><p>Turn your ideas and lyrics into your next music project.</p><div style="margin-top:16px"><button class="btn" onclick="showPage('make')">＋ Create a song</button></div></div>
-  <div class="grid">
-    <div class="card stat"><span class="muted">Total Songs</span><strong id="totalSongs">0</strong><span class="pill">Your creations</span></div>
-    <div class="card stat"><span class="muted">Unlocked Songs</span><strong id="unlockedSongs">0</strong><span class="pill">Download access</span></div>
-    <div class="card stat"><span class="muted">Locked Songs</span><strong id="lockedSongs">0</strong><span class="pill">Preview only</span></div>
-  </div>
-  <h2 class="section-title">Recent Songs</h2><div class="card" id="recentSongs"><div class="empty">Your created songs will appear here.</div></div>
-  <div class="notice" style="margin-top:15px">This demo saves song titles in this browser only. Real AI music generation, accounts, secure payments and admin approval need a connected backend.</div>
-</section>
-
-<section class="page" id="make">
-  <div class="hero"><h1>Create your song</h1><p>Choose a creation type and describe the sound you want.</p></div>
-  <div class="card">
-    <div class="field"><label for="songTitle">Song title</label><input id="songTitle" placeholder="Enter song title"></div>
-    <div class="field"><label for="songType">Creation type</label><select id="songType"><option>AI Song</option><option>Lyrics</option><option>Instrumental</option><option>Voice</option></select></div>
-    <div class="field"><label for="songPrompt">Lyrics or idea</label><textarea id="songPrompt" placeholder="Write your lyrics or describe your music idea..."></textarea></div>
-    <div class="field"><label for="songStyle">Music style</label><select id="songStyle"><option>Pop</option><option>Romantic</option><option>Sad</option><option>Islamic / Nasheed</option><option>Punjabi</option><option>Pashto</option><option>Urdu</option><option>Instrumental</option><option>Other</option></select></div>
-    <button class="btn" style="width:100%" onclick="createSong()">Create project</button>
-    <p class="muted" style="font-size:12px">This front-end demo creates a local project record; it does not generate audio yet.</p>
-  </div>
-</section>
-
-<section class="page" id="history">
-  <div class="hero"><h1>Song History</h1><p>All your saved song projects and their unlock status.</p></div>
-  <div class="card" id="allSongs"><div class="empty">No songs yet. Create your first project.</div></div>
-</section>
-
-<section class="page" id="premium">
-  <div class="hero"><h1>Unlock your song</h1><p>Pay once for each song you want to download or share.</p></div>
-  <div class="card">
-    <h2 style="margin-top:0">Rs. 300 per song</h2>
-    <p class="muted">After payment, send the payment screenshot on WhatsApp. Admin will review it manually. Do not send your PIN or OTP.</p>
-    <div class="field"><label>EasyPaisa — Saddaf Hussain</label><input readonly value="03435897636"></div>
-    <div class="field"><label>EasyPaisa — alternate number</label><input readonly value="03498025424"></div>
-    <button class="btn" style="width:100%" onclick="openPaymentWhatsApp()">Send payment screenshot on WhatsApp</button>
-    <p class="notice" style="margin-top:12px">Payment is not automatically verified by this demo. Song access must only be granted after checking the payment through a secure admin system.</p>
-  </div>
-</section>
-
-<section class="page" id="profile">
-  <div class="hero"><h1>Profile & Settings</h1><p>Manage your account, app appearance and preferences.</p></div>
-  <div class="card">
-    <h2 style="margin-top:0">Account</h2>
-    <div class="field"><label>Your name</label><input id="profileName" placeholder="Enter your name"></div>
-    <div class="field"><label>Email or phone</label><input id="profileContact" placeholder="Email or phone number"></div>
-    <div class="row"><button class="btn" onclick="saveProfile()">Save profile</button><button class="btn secondary" onclick="toast('Real login needs Firebase or another authentication backend.')">Login / Sign up</button></div>
-    <div class="row" style="margin-top:10px"><button class="btn secondary" onclick="toast('Google sign-in needs Firebase configuration.')">Continue with Google</button><button class="btn secondary" onclick="toast('Facebook sign-in needs provider configuration.')">Continue with Facebook</button><button class="btn secondary" onclick="toast('Phone OTP needs an authentication provider.')">Phone OTP</button></div>
-    <div class="setting"><div><b>Edit Profile</b><div class="muted" style="font-size:12px">Update your name and contact</div></div><button class="btn small secondary" onclick="document.getElementById('profileName').focus()">Edit</button></div>
-    <div class="setting"><div><b>Change Password</b><div class="muted" style="font-size:12px">Requires real account authentication</div></div><button class="btn small secondary" onclick="toast('Password change is not connected yet.')">Change</button></div>
-    <div class="setting"><div><b>Logout</b><div class="muted" style="font-size:12px">Sign out of your account</div></div><button class="btn small secondary" onclick="toast('No live account session is connected.')">Logout</button></div>
-  </div>
-  <h2 class="section-title">App Settings</h2>
-  <div class="card">
-    <div class="setting"><div><b>Theme</b><div class="muted" style="font-size:12px">Choose light, dark or system appearance</div></div><select id="themeSelect" onchange="setTheme(this.value)"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></div>
-    <div class="setting"><div><b>Language</b><div class="muted" style="font-size:12px">English, Urdu or Hindi</div></div><select id="languageSelect" onchange="saveSetting('language',this.value);toast('Language preference saved. Full translation can be added next.')"><option>English</option><option>Urdu</option><option>Hindi</option></select></div>
-    <div class="setting"><div><b>Payment Updates</b><div class="muted" style="font-size:12px">Receive payment status notifications</div></div><input class="switch" type="checkbox" id="paymentNoti" onchange="saveSetting('paymentNoti',this.checked)"></div>
-    <div class="setting"><div><b>Song Ready</b><div class="muted" style="font-size:12px">Receive song-ready notifications</div></div><input class="switch" type="checkbox" id="songNoti" onchange="saveSetting('songNoti',this.checked)"></div>
-    <div class="setting"><div><b>Audio Quality</b><div class="muted" style="font-size:12px">Preferred playback quality</div></div><select id="qualitySelect" onchange="saveSetting('quality',this.value)"><option>Standard</option><option>High</option><option>Very High</option></select></div>
-    <div class="setting"><div><b>Auto Play</b><div class="muted" style="font-size:12px">Play next track automatically</div></div><input class="switch" type="checkbox" id="autoplay" onchange="saveSetting('autoplay',this.checked)"></div>
-    <div class="setting"><div><b>Privacy Policy</b><div class="muted" style="font-size:12px">Read how data should be handled</div></div><button class="btn small secondary" onclick="showPrivacy()">View</button></div>
-    <div class="setting"><div><b>Clear Search History</b><div class="muted" style="font-size:12px">Clear locally stored search history</div></div><button class="btn small secondary" onclick="clearSearch()">Clear</button></div>
-  </div>
-  <div class="support">
-    <h3 style="margin:0 0 8px">Help & Support — WhatsApp Helpline</h3>
-    <p style="margin:0 0 10px"><a href="https://wa.me/923471182561" target="_blank" rel="noopener">03471182561</a></p>
-    <button class="btn" onclick="openHelpWhatsApp()">Contact on WhatsApp</button>
-  </div>
-  <div class="card" style="margin-top:15px">
-    <h3 style="margin-top:0">Admin Panel</h3>
-    <p class="muted">Admin sign-in and payment approval are not secure or connected in this HTML demo.</p>
-    <button class="btn secondary" onclick="toast('A protected server-side admin panel must be built before real approvals.')">Admin login</button>
-  </div>
-</section>
-</main>
-</div>
-
-<nav class="nav"><div class="nav-inner">
-<button class="active" data-page="profile" onclick="showPage('profile')"><span>👤</span>Profile</button>
-<button data-page="dashboard" onclick="showPage('dashboard')"><span>▦</span>Dashboard</button>
-<button data-page="make" onclick="showPage('make')"><span>＋</span>Make</button>
-<button data-page="history" onclick="showPage('history')"><span>♫</span>History</button>
-<button data-page="premium" onclick="showPage('premium')"><span>★</span>Premium</button>
-</div></nav>
 
 <script>
-const KEY='dhun_ai_songs_v1';
-const SETTINGS='dhun_ai_settings_v1';
-function getSongs(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
-function saveSongs(s){localStorage.setItem(KEY,JSON.stringify(s));renderSongs()}
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='dashboard'||id==='history')renderSongs()}
-function createSong(){const title=document.getElementById('songTitle').value.trim();if(!title){toast('Please enter a song title.');return}const songs=getSongs();songs.unshift({id:Date.now(),title,type:document.getElementById('songType').value,style:document.getElementById('songStyle').value,prompt:document.getElementById('songPrompt').value.trim(),unlocked:false,created:new Date().toLocaleDateString()});saveSongs(songs);document.getElementById('songTitle').value='';document.getElementById('songPrompt').value='';toast('Song project saved on this device.');showPage('history')}
-function renderSongs(){const songs=getSongs();document.getElementById('totalSongs').textContent=songs.length;document.getElementById('unlockedSongs').textContent=songs.filter(s=>s.unlocked).length;document.getElementById('lockedSongs').textContent=songs.filter(s=>!s.unlocked).length;const markup=s=>s.length?s.map(song=>`<div class="song"><div><b>${escapeHtml(song.title)}</b><div class="muted" style="font-size:12px">${escapeHtml(song.type)} · ${escapeHtml(song.style)} · ${escapeHtml(song.created)}</div><span class="pill">${song.unlocked?'Unlocked':'Locked — preview only'}</span></div><div class="song-actions"><button class="btn small secondary" onclick="previewSong(${song.id})">Preview</button>${song.unlocked?`<button class="btn small" onclick="toast('Audio download requires the music backend.')">Download</button><button class="btn small secondary" onclick="toast('Share requires a generated audio file.')">Share</button>`:`<button class="btn small" onclick="payForSong(${song.id})">Unlock Rs. 300</button>`}<button class="btn small secondary" onclick="deleteSong(${song.id})">Delete</button></div></div>`).join(''):'<div class="empty">No songs yet. Create your first project.</div>';document.getElementById('allSongs').innerHTML=markup(songs);document.getElementById('recentSongs').innerHTML=markup(songs.slice(0,3))}
-function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function previewSong(id){const s=getSongs().find(x=>x.id===id);toast(s?'This is a project preview. Audio playback will work after AI audio is connected.':'Song not found.')}
-function deleteSong(id){if(!confirm('Delete this local song project?'))return;saveSongs(getSongs().filter(s=>s.id!==id))}
-function payForSong(id){localStorage.setItem('dhun_pending_song',String(id));showPage('premium');toast('Send Rs. 300 and attach your payment screenshot on WhatsApp.')}
-function openPaymentWhatsApp(){const id=localStorage.getItem('dhun_pending_song')||'Not selected';const msg=encodeURIComponent('Assalam-o-Alaikum, I want to request song unlock on DHUN AI. Song ID: '+id+'. I am attaching my Rs. 300 payment screenshot.');window.open('https://wa.me/923471182561?text='+msg,'_blank')}
-function openHelpWhatsApp(){window.open('https://wa.me/923471182561?text='+encodeURIComponent('Assalam-o-Alaikum, I need help with DHUN AI.'),'_blank')}
-function setTheme(v){localStorage.setItem('dhun_theme',v);applyTheme();saveSetting('theme',v)}
-function applyTheme(){const v=localStorage.getItem('dhun_theme')||'light';const dark=v==='dark'||(v==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';const el=document.getElementById('themeSelect');if(el)el.value=v}
-function getSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS)||'{}')}catch(e){return{}}}
-function saveSetting(k,v){const s=getSettings();s[k]=v;localStorage.setItem(SETTINGS,JSON.stringify(s))}
-function loadSettings(){const s=getSettings();document.getElementById('themeSelect').value=localStorage.getItem('dhun_theme')||'light';document.getElementById('languageSelect').value=s.language||'English';document.getElementById('paymentNoti').checked=s.paymentNoti??true;document.getElementById('songNoti').checked=s.songNoti??true;document.getElementById('qualitySelect').value=s.quality||'High';document.getElementById('autoplay').checked=s.autoplay??false;document.getElementById('profileName').value=localStorage.getItem('dhun_profile_name')||'';document.getElementById('profileContact').value=localStorage.getItem('dhun_profile_contact')||''}
-function saveProfile(){localStorage.setItem('dhun_profile_name',document.getElementById('profileName').value);localStorage.setItem('dhun_profile_contact',document.getElementById('profileContact').value);toast('Profile saved on this device.')}
-function clearSearch(){localStorage.removeItem('dhun_search_history');toast('Local search history cleared.')}
-function showPrivacy(){alert('DHUN AI demo privacy note: this prototype stores song project details and settings in this browser only. It does not provide secure accounts, cloud storage or payment processing. A full privacy policy must be published before launch.')}
-applyTheme();loadSettings();renderSongs();
+document.getElementById("songFile").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("audio/")) {
+    alert("Please select an audio file.");
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  document.getElementById("songResult").innerHTML = `
+    <h3>${file.name}</h3>
+    <audio controls src="${url}"></audio>
+    <br>
+    <a href="${url}" download="${file.name}">
+      Download Song
+    </a>
+  `;
+});
 </script>
-</body>
-</html>
